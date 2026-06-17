@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocGen – Fill template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181c;
+      --border: #2a2a30;
+      --text: #e4e4e7;
+      --text-muted: #a1a1aa;
+      --accent: #7c3aed;
+      --accent-hover: #8b5cf6;
+      --success: #22c55e;
+      --error: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .layout {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.25rem 0;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 1rem 0;
+    }
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.25);
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+    .field {
+      margin-bottom: 1rem;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .placeholder-hint {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .btn.secondary:hover { color: var(--text); border-color: var(--text-muted); }
+    .actions { margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .message {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .message.error { background: rgba(239, 68, 68, 0.15); color: var(--error); }
+    .message.success { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+    .empty {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 1rem 0;
+    }
+    .category-section {
+      margin-bottom: 1.75rem;
+    }
+    .category-section:last-child { margin-bottom: 0; }
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .category-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+    .category-header .placeholder-hint {
+      margin: 0;
+      font-weight: 400;
+    }
+    .product-lines {
+      margin-bottom: 1rem;
+    }
+    .product-lines table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .product-lines th,
+    .product-lines td {
+      padding: 0.5rem 0.6rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .product-lines th {
+      background: var(--bg);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .product-lines td input {
+      margin-bottom: 0;
+      padding: 0.45rem 0.6rem;
+    }
+    .product-line-actions {
+      vertical-align: middle;
+      width: 2.5rem;
+    }
+    .product-line-actions button {
+      padding: 0.35rem 0.5rem;
+      font-size: 0.85rem;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .product-line-actions button:hover {
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-add-line {
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <h1>DocGen</h1>
+    <p class="subtitle">Choose a template, fill the variables, and download the generated document. Output is also saved in the <code>result</code> folder.</p>
+
+    <div class="card">
+      <h2>Template</h2>
+      <label for="template">Document template</label>
+      <select id="template" aria-label="Select template">
+        <option value="">-- Select a template --</option>
+      </select>
+      <div id="template-error" class="message error" style="display: none;"></div>
+    </div>
+
+    <div id="form-card" class="card" style="display: none;">
+      <h2>Variables</h2>
+      <p class="subtitle" style="margin-bottom: 1rem;">Fill each field. Values are grouped by category.</p>
+      <form id="vars-form">
+        <div id="form-fields"></div>
+        <div class="actions">
+          <button type="submit" class="btn" id="btn-generate">Generate document</button>
+          <button type="button" class="btn secondary" id="btn-open" title="Open in Office Online" disabled>Open</button>
+          <button type="reset" class="btn secondary">Reset</button>
+        </div>
+      </form>
+      <div id="generate-message" class="message" style="display: none;"></div>
+    </div>
+
+    <div id="no-vars" class="card" style="display: none;">
+      <p class="empty">This template has no variables in the form <code>[variable_category (value)]</code>. You can still generate a copy from the template.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-generate-copy">Generate copy</button>
+        <button type="button" class="btn secondary" id="btn-open-copy" title="Open in Office Online" disabled>Open</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = "/api";
+    const templateSelect = document.getElementById("template");
+    const formCard = document.getElementById("form-card");
+    const form = document.getElementById("vars-form");
+    const formFields = document.getElementById("form-fields");
+    const noVars = document.getElementById("no-vars");
+    const templateError = document.getElementById("template-error");
+    const generateMessage = document.getElementById("generate-message");
+    const btnGenerate = document.getElementById("btn-generate");
+    const btnOpen = document.getElementById("btn-open");
+    const btnGenerateCopy = document.getElementById("btn-generate-copy");
+    const btnOpenCopy = document.getElementById("btn-open-copy");
+
+    let currentVariables = [];
+    let lastGeneratedFilename = null;
+
+    function setLastGenerated(filename) {
+      lastGeneratedFilename = filename;
+      btnOpen.disabled = !filename;
+      if (btnOpenCopy) btnOpenCopy.disabled = !filename;
+    }
+
+    function openGeneratedDocument() {
+      if (!lastGeneratedFilename) return;
+      const resultUrl = new URL(API + "/result/" + encodeURIComponent(lastGeneratedFilename), window.location.origin).href;
+      const officeViewerUrl = "https://view.officeapps.live.com/op/view.aspx?src=" + encodeURIComponent(resultUrl);
+      window.open(officeViewerUrl, "_blank", "noopener");
+    }
+
+    async function loadTemplates() {
+      try {
+        const r = await fetch(API + "/templates");
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || "Failed to load templates");
+        templateSelect.innerHTML = "<option value=\"\">-- Select a template --</option>";
+        (data.templates || []).forEach(name => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          templateSelect.appendChild(opt);
+        });
+      } catch (e) {
+        templateError.textContent = e.message;
+        templateError.style.display = "block";
+      }
+    }
+
+    function showMessage(el, text, type) {
+      el.textContent = text;
+      el.className = "message " + (type || "success");
+      el.style.display = "block";
+    }
+
+    function hideMessage(el) {
+      el.style.display = "none";
+    }
+
+    const PRODUCT_LINE_ORDER = ["product name", "product amount", "product quantity", "product unit_prices"];
+    const PRODUCT_LINE_LABELS = { "product name": "Nom", "product amount": "Montant", "product quantity": "Quantité", "product unit_prices": "Prix unitaire" };
+
+    function buildForm(variables) {
+      formFields.innerHTML = "";
+      if (variables.length === 0) {
+        formCard.style.display = "none";
+        noVars.style.display = "block";
+        return;
+      }
+      noVars.style.display = "none";
+      formCard.style.display = "block";
+
+      const productLineVars = variables.filter(v => v.product_line === true);
+      const otherVars = variables.filter(v => !v.product_line);
+      const byCategory = {};
+      otherVars.forEach(v => {
+        const cat = v.category || "General";
+        if (!byCategory[cat]) byCategory[cat] = [];
+        byCategory[cat].push(v);
+      });
+      if (productLineVars.length > 0 && !byCategory["Product"]) byCategory["Product"] = [];
+      const productLineColumns = productLineVars
+        .slice()
+        .sort((a, b) => PRODUCT_LINE_ORDER.indexOf((a.value || "").toLowerCase()) - PRODUCT_LINE_ORDER.indexOf((b.value || "").toLowerCase()))
+        .map(v => ({ placeholder: v.placeholder, label: PRODUCT_LINE_LABELS[(v.value || "").toLowerCase()] || v.value, defaultValue: v.default_value != null ? v.default_value : "" }));
+
+      const orderedVars = [];
+      Object.keys(byCategory).sort((a, b) => a.localeCompare(b)).forEach(cat => byCategory[cat].forEach(v => orderedVars.push(v)));
+      if (productLineVars.length > 0) productLineVars.forEach(v => orderedVars.push(v));
+      currentVariables = orderedVars;
+
+      let globalIndex = 0;
+      const categories = Object.keys(byCategory).sort((a, b) => a.localeCompare(b));
+      categories.forEach(cat => {
+        const section = document.createElement("div");
+        section.className = "category-section";
+        const header = document.createElement("div");
+        header.className = "category-header";
+        const titleEl = document.createElement("div");
+        titleEl.className = "category-title";
+        titleEl.textContent = cat;
+        header.appendChild(titleEl);
+        const catVars = byCategory[cat] || [];
+        if (catVars.length > 0 && catVars[0].placeholder) {
+          const hintInHeader = document.createElement("div");
+          hintInHeader.className = "placeholder-hint";
+          hintInHeader.textContent = catVars[0].placeholder;
+          header.appendChild(hintInHeader);
+        }
+        section.appendChild(header);
+        const list = document.createElement("div");
+
+        if (cat === "Product" && productLineColumns.length > 0) {
+          const productBlock = document.createElement("div");
+          productBlock.className = "product-lines";
+          const table = document.createElement("table");
+          const thead = document.createElement("thead");
+          const thr = document.createElement("tr");
+          productLineColumns.forEach(col => { const th = document.createElement("th"); th.textContent = col.label; thr.appendChild(th); });
+          const thAction = document.createElement("th");
+          thAction.className = "product-line-actions";
+          thAction.textContent = "";
+          thr.appendChild(thAction);
+          thead.appendChild(thr);
+          table.appendChild(thead);
+          const tbody = document.createElement("tbody");
+          tbody.id = "product-lines-tbody";
+          const firstRow = document.createElement("tr");
+          productLineColumns.forEach((col, ci) => {
+            const td = document.createElement("td");
+            const input = document.createElement("input");
+            input.type = "text";
+            input.setAttribute("data-product-placeholder", col.placeholder);
+            input.placeholder = col.label;
+            input.value = col.defaultValue;
+            td.appendChild(input);
+            firstRow.appendChild(td);
+          });
+          const tdDel0 = document.createElement("td");
+          tdDel0.className = "product-line-actions";
+          const btnDel0 = document.createElement("button");
+          btnDel0.type = "button";
+          btnDel0.textContent = "✕";
+          btnDel0.title = "Supprimer la ligne";
+          btnDel0.className = "product-line-remove";
+          btnDel0.disabled = true;
+          tdDel0.appendChild(btnDel0);
+          firstRow.appendChild(tdDel0);
+          tbody.appendChild(firstRow);
+          table.appendChild(tbody);
+          productBlock.appendChild(table);
+          const btnAdd = document.createElement("button");
+          btnAdd.type = "button";
+          btnAdd.className = "btn secondary btn-add-line";
+          btnAdd.textContent = "+ Ajouter une ligne";
+          btnAdd.addEventListener("click", () => {
+            const tbody = document.getElementById("product-lines-tbody");
+            const row = tbody.rows[0];
+            const tr = document.createElement("tr");
+            productLineColumns.forEach(col => {
+              const td = document.createElement("td");
+              const input = document.createElement("input");
+              input.type = "text";
+              input.setAttribute("data-product-placeholder", col.placeholder);
+              input.placeholder = col.label;
+              td.appendChild(input);
+              tr.appendChild(td);
+            });
+            const tdDel = document.createElement("td");
+            tdDel.className = "product-line-actions";
+            const btnDel = document.createElement("button");
+            btnDel.type = "button";
+            btnDel.textContent = "✕";
+            btnDel.title = "Supprimer la ligne";
+            btnDel.className = "product-line-remove";
+            btnDel.addEventListener("click", () => {
+              tr.remove();
+              const rows = tbody.querySelectorAll("tr");
+              if (rows.length === 1) rows[0].querySelector("button.product-line-remove").disabled = true;
+            });
+            tdDel.appendChild(btnDel);
+            tr.appendChild(tdDel);
+            tbody.appendChild(tr);
+            if (tbody.rows.length > 1) row.querySelector("button.product-line-remove").disabled = false;
+          });
+          productBlock.appendChild(btnAdd);
+          list.appendChild(productBlock);
+        }
+
+        byCategory[cat].forEach(v => {
+          const field = document.createElement("div");
+          field.className = "field";
+          const input = document.createElement("input");
+          input.type = "text";
+          input.name = "v_" + globalIndex;
+          input.value = v.default_value != null ? v.default_value : (v.value || "");
+          input.placeholder = v.value ? "ex. " + (v.value || "") : "";
+          input.setAttribute("data-var-index", String(globalIndex));
+          globalIndex++;
+          field.append(input);
+          if (byCategory[cat].length > 1) {
+            const hint = document.createElement("div");
+            hint.className = "placeholder-hint";
+            hint.textContent = v.placeholder;
+            field.appendChild(hint);
+          }
+          list.appendChild(field);
+        });
+        section.appendChild(list);
+        formFields.appendChild(section);
+      });
+    }
+
+    function escapeHtml(s) {
+      const div = document.createElement("div");
+      div.textContent = s;
+      return div.innerHTML;
+    }
+
+    async function loadVariables() {
+      hideMessage(templateError);
+      const filename = templateSelect.value;
+      if (!filename) {
+        formCard.style.display = "none";
+        noVars.style.display = "none";
+        return;
+      }
+      try {
+        const r = await fetch(API + "/templates/" + encodeURIComponent(filename) + "/variables");
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || "Failed to load variables");
+        buildForm(data.variables || []);
+      } catch (e) {
+        templateError.textContent = e.message;
+        templateError.style.display = "block";
+        formCard.style.display = "none";
+        noVars.style.display = "none";
+      }
+    }
+
+    templateSelect.addEventListener("change", loadVariables);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideMessage(generateMessage);
+      const filename = templateSelect.value;
+      if (!filename) return;
+      const values = {};
+      const productLinePlaceholders = currentVariables.filter(v => v.product_line).map(v => v.placeholder);
+      currentVariables.forEach((v, i) => {
+        if (v.product_line) return;
+        const input = form.querySelector("input[data-var-index=\"" + i + "\"]");
+        if (input) values[v.placeholder] = input.value;
+      });
+      let products = null;
+      const tbody = document.getElementById("product-lines-tbody");
+      if (tbody && productLinePlaceholders.length > 0) {
+        products = [];
+        for (const tr of tbody.rows) {
+          const rowData = {};
+          tr.querySelectorAll("input[data-product-placeholder]").forEach(input => {
+            const ph = input.getAttribute("data-product-placeholder");
+            if (ph) rowData[ph] = input.value;
+          });
+          products.push(rowData);
+        }
+      }
+      btnGenerate.disabled = true;
+      try {
+        const r = await fetch(API + "/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ template: filename, values, products }),
+        });
+        if (!r.ok) {
+          const text = await r.text();
+          let err;
+          try { err = JSON.parse(text).error; } catch { err = text; }
+          throw new Error(err || "Generate failed");
+        }
+        const generatedFilename = r.headers.get("X-Generated-Filename") || null;
+        setLastGenerated(generatedFilename);
+        await r.blob();
+        showMessage(generateMessage, "Document generated and saved to result folder.", "success");
+      } catch (err) {
+        showMessage(generateMessage, err.message, "error");
+      } finally {
+        btnGenerate.disabled = false;
+      }
+    });
+
+    btnOpen.addEventListener("click", openGeneratedDocument);
+
+    btnGenerateCopy.addEventListener("click", async () => {
+      hideMessage(generateMessage);
+      const filename = templateSelect.value;
+      if (!filename) return;
+      btnGenerateCopy.disabled = true;
+      try {
+        const r = await fetch(API + "/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ template: filename, values: {} }),
+        });
+        if (!r.ok) {
+          const text = await r.text();
+          let err;
+          try { err = JSON.parse(text).error; } catch { err = text; }
+          throw new Error(err || "Generate failed");
+        }
+        const generatedFilename = r.headers.get("X-Generated-Filename") || null;
+        setLastGenerated(generatedFilename);
+        await r.blob();
+        showMessage(generateMessage, "Copy generated and saved to result folder.", "success");
+      } catch (err) {
+        showMessage(generateMessage, err.message, "error");
+      } finally {
+        btnGenerateCopy.disabled = false;
+      }
+    });
+
+    btnOpenCopy.addEventListener("click", openGeneratedDocument);
+
+    loadTemplates();
+  </script>
+</body>
+</html>
